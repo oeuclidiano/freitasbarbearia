@@ -1,0 +1,808 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
+    <title>Freitas Barbearia — Barbearia Premium</title>
+    <meta
+      name="description"
+      content="Navalha Real: tradição e atitude nunca saem de moda. Agende seu horário."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600&family=Syne:wght@600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --bk: #120e0b;
+        --gf: #1c1b1a;
+        --br: #6b3a1a;
+        --gd: #b98d62;
+        --cr: #faf5ec;
+        --tx: #3d332b;
+        box-sizing: border-box;
+        padding-top: env(safe-area-inset-top, 0px);
+        padding-bottom: env(safe-area-inset-bottom, 0px);
+      }
+      *,
+      *::before,
+      *::after {
+        box-sizing: inherit;
+      }
+      html {
+        scroll-behavior: smooth;
+        scroll-padding-top: 70px;
+      }
+      body {
+        margin: 0;
+        font-family: Outfit, system-ui, sans-serif;
+        background: var(--cr);
+        color: var(--tx);
+        line-height: 1.6;
+      }
+      h1,
+      h2,
+      h3 {
+        font-family: Syne, Georgia, serif;
+        margin: 0;
+        text-transform: uppercase;
+        letter-spacing: 0.02em;
+      }
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+      .btn {
+        display: inline-block;
+        background: var(--gd);
+        color: #fff;
+        font-size: 0.72rem;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        padding: 0.8rem 2.2rem;
+        border: 1px solid var(--gd);
+        transition: 0.3s;
+        font-weight: 500;
+      }
+      .btn:hover {
+        background: transparent;
+        color: var(--gd);
+      }
+      .ph {
+        background-color: #4a3524;
+        background-size: cover;
+        background-position: center;
+        position: relative;
+      }
+      .ph::after {
+        content: attr(data-label);
+        position: absolute;
+        inset: auto 8px 6px auto;
+        font-size: 0.6rem;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        color: #ffffff66;
+      }
+      .ph.has::after {
+        display: none;
+      }
+      .rv {
+        opacity: 0;
+        transform: translateY(24px);
+        transition:
+          opacity 0.8s,
+          transform 0.8s;
+      }
+      .rv.on {
+        opacity: 1;
+        transform: none;
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .rv {
+          opacity: 1;
+          transform: none;
+          transition: none;
+        }
+        html {
+          scroll-behavior: auto;
+        }
+      }
+      /* header */
+      header {
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        z-index: 50;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: calc(1rem + env(safe-area-inset-top, 0px)) 5vw 1rem;
+        transition: 0.3s;
+        color: #fff;
+      }
+      header.sc {
+        background: #120e0bee;
+        backdrop-filter: blur(8px);
+      }
+      .lg {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        font-family: Syne, serif;
+        letter-spacing: 0.06em;
+        font-size: 1.05rem;
+        text-transform: uppercase;
+        color: var(--gd);
+      }
+      .lg svg {
+        width: 26px;
+        height: 34px;
+      }
+      nav {
+        display: flex;
+        gap: 2rem;
+        font-size: 0.75rem;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+      }
+      nav a:hover {
+        color: var(--gd);
+      }
+      .bg {
+        display: none;
+        background: none;
+        border: 0;
+        cursor: pointer;
+        width: 30px;
+        height: 24px;
+        padding: 0;
+        position: relative;
+      }
+      .bg span,
+      .bg::before,
+      .bg::after {
+        content: "";
+        position: absolute;
+        left: 0;
+        right: 0;
+        height: 1px;
+        background: #fff;
+      }
+      .bg::before {
+        top: 4px;
+      }
+      .bg span {
+        top: 11px;
+      }
+      .bg::after {
+        top: 18px;
+      }
+      /* hero */
+      .hero {
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        color: #fff;
+        text-align: center;
+        background:
+          linear-gradient(#120e0bcc, #120e0baa 50%, #120e0bf0),
+          radial-gradient(circle at 70% 40%, #5a3b25, #120e0b 70%);
+        background-size: cover;
+        background-position: center;
+      }
+      .hero .mid {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        padding: 7rem 5vw 2rem;
+      }
+      .hero .mid svg {
+        width: 76px;
+        height: 98px;
+      }
+      .hero h1 {
+        font-size: clamp(2rem, 5vw, 3.2rem);
+        color: var(--gd);
+        font-weight: 700;
+        margin: 0.8rem 0 0.6rem;
+      }
+      .hero p {
+        max-width: 300px;
+        margin: 0 0 1.5rem;
+        font-size: 0.95rem;
+      }
+      .hero b {
+        color: var(--gd);
+        font-weight: 500;
+      }
+      .info {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 1.5rem;
+        margin: 0 5vw;
+        padding: 1.5rem 0 2rem;
+        border-top: 1px solid #ffffff2a;
+        font-size: 0.8rem;
+      }
+      .info small {
+        display: block;
+        font-size: 0.6rem;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: #ffffff99;
+        margin-bottom: 0.3rem;
+      }
+      .info strong {
+        font-weight: 500;
+      }
+      .info .tel {
+        font-size: 1.15rem;
+        font-weight: 600;
+      }
+      /* about */
+      .about {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 5vw;
+        align-items: center;
+        padding: 6rem 7vw;
+      }
+      .mos {
+        position: relative;
+        aspect-ratio: 1/1.1;
+        max-width: 520px;
+        width: 100%;
+        justify-self: center;
+      }
+      .mos .ph {
+        position: absolute;
+      }
+      .m1 {
+        top: 0;
+        left: 32%;
+        width: 34%;
+        height: 20%;
+        background-color: #7a5a3e;
+      }
+      .m2 {
+        top: 0;
+        left: 66%;
+        width: 34%;
+        height: 20%;
+        background-color: #8a4a22;
+      }
+      .m3 {
+        top: 20%;
+        left: 0;
+        width: 32%;
+        height: 30%;
+        background-color: #9a7b5c;
+      }
+      .m4 {
+        top: 20%;
+        left: 32%;
+        width: 68%;
+        height: 62%;
+        background-color: #2a1d14;
+      }
+      .m5 {
+        top: 50%;
+        left: 0;
+        width: 32%;
+        height: 50%;
+        background-color: #2b2724;
+      }
+      .mos svg {
+        position: absolute;
+        top: -15%;
+        left: 5%;
+        width: 19%;
+      }
+      .about h2 {
+        font-size: clamp(1.5rem, 2.6vw, 2.1rem);
+        color: var(--br);
+        line-height: 1.2;
+      }
+      .about h2 span {
+        color: var(--gd);
+      }
+      .hrs {
+        display: flex;
+        gap: 2.5rem;
+        margin: 1.8rem 0;
+        font-size: 0.78rem;
+      }
+      .hrs b {
+        display: block;
+        font-family: Syne, serif;
+        color: var(--br);
+        letter-spacing: 0.06em;
+      }
+      .about p {
+        font-size: 0.85rem;
+        margin: 0 0 1rem;
+      }
+      /* services */
+      .srv {
+        position: relative;
+        padding: 5rem 5vw 6rem;
+        text-align: center;
+        color: #fff;
+        background:
+          linear-gradient(#120e0bd9, #120e0bf2),
+          radial-gradient(circle at 30% 30%, #4a3524, #120e0b 70%);
+        background-size: cover;
+        background-position: center;
+      }
+      .srv h2 {
+        font-size: clamp(1.6rem, 3vw, 2.2rem);
+      }
+      .srv h2 span {
+        color: var(--gd);
+      }
+      .srv .sub {
+        max-width: 360px;
+        margin: 0.8rem auto 3rem;
+        font-size: 0.8rem;
+        color: #ffffffb3;
+      }
+      .cards {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 1.5rem;
+        max-width: 860px;
+        margin: 0 auto 3rem;
+      }
+      .card {
+        border: 1px solid var(--gd);
+        border-radius: 8px;
+        background: #120e0bcc;
+        padding: 1.8rem 1.5rem;
+        text-align: left;
+      }
+      .card svg {
+        display: block;
+        width: 62px;
+        margin: 0 auto 1.4rem;
+      }
+      .card ul {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+        font-size: 0.82rem;
+      }
+      .card li {
+        padding: 0.45rem 0 0.45rem 1.4rem;
+        position: relative;
+        transition: 0.3s;
+      }
+      .card li::before {
+        content: "";
+        position: absolute;
+        left: 0;
+        top: 0.95rem;
+        width: 8px;
+        height: 1px;
+        background: var(--gd);
+        box-shadow: 0 3px 0 var(--gd);
+      }
+      .card li:hover {
+        color: var(--gd);
+        transform: translateX(4px);
+      }
+      /* gallery */
+      .gal {
+        padding: 4.5rem 0 0;
+        text-align: center;
+        background: #fff;
+      }
+      .gal h2 {
+        font-size: clamp(1.3rem, 2.6vw, 1.8rem);
+        color: var(--br);
+        margin-bottom: 2rem;
+      }
+      .gal h2 span {
+        color: var(--gd);
+      }
+      .strip {
+        display: grid;
+        grid-template-columns: repeat(5, 1fr);
+      }
+      .strip .ph {
+        aspect-ratio: 1/1.5;
+        overflow: hidden;
+        transition: filter 0.4s;
+      }
+      .strip .ph:hover {
+        filter: brightness(1.2);
+      }
+      .strip .ph:nth-child(odd) {
+        background-color: #6b4a30;
+      }
+      .strip .ph:nth-child(even) {
+        background-color: #3d2a1c;
+      }
+      /* footer */
+      footer {
+        background: var(--gf);
+        color: #fff;
+        text-align: center;
+        padding: 3rem 5vw calc(3rem + env(safe-area-inset-bottom, 0px));
+      }
+      footer svg.l {
+        width: 34px;
+        height: 44px;
+      }
+      footer h3 {
+        font-size: 0.95rem;
+        color: var(--gd);
+        margin: 0.4rem 0;
+      }
+      footer p {
+        max-width: 340px;
+        margin: 0 auto 1.2rem;
+        font-size: 0.72rem;
+        color: #ffffffb3;
+      }
+      .soc {
+        display: flex;
+        gap: 0.9rem;
+        justify-content: center;
+      }
+      .soc a {
+        width: 30px;
+        height: 30px;
+        color: #fff;
+        transition: 0.3s;
+      }
+      .soc a:hover {
+        color: var(--gd);
+        transform: translateY(-2px);
+      }
+      .soc svg {
+        width: 100%;
+        height: 100%;
+      }
+      @media (max-width: 860px) {
+        .bg {
+          display: block;
+        }
+        nav {
+          position: fixed;
+          inset: 0 0 0 30%;
+          background: var(--bk);
+          flex-direction: column;
+          justify-content: center;
+          align-items: center;
+          transform: translateX(100%);
+          transition: 0.4s;
+          visibility: hidden;
+        }
+        nav.open {
+          transform: none;
+          visibility: visible;
+        }
+        .info,
+        .about,
+        .cards {
+          grid-template-columns: 1fr;
+        }
+        .info {
+          text-align: center;
+        }
+        .about {
+          padding: 4rem 6vw;
+        }
+        .strip {
+          grid-template-columns: repeat(2, 1fr);
+        }
+        .strip .ph:last-child {
+          grid-column: span 2;
+          aspect-ratio: 2/1;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <svg width="0" height="0" style="position: absolute" aria-hidden="true">
+      <symbol id="logo" viewBox="0 0 60 80">
+        <rect
+          x="3"
+          y="3"
+          width="54"
+          height="74"
+          rx="27"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2.5"
+        />
+        <g
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2.5"
+          stroke-linecap="round"
+        >
+          <circle cx="22" cy="55" r="6" />
+          <circle cx="38" cy="55" r="6" />
+          <path d="M25 50 38 20M35 50 22 20" />
+        </g>
+      </symbol>
+      <symbol id="man" viewBox="0 0 80 90">
+        <path
+          d="M12 38c0-24 14-30 28-30s28 6 28 30v14c0 22-14 34-28 34S12 74 12 52z"
+          fill="#d9d4cc"
+        />
+        <path
+          d="M14 36C14 14 28 6 40 6s26 8 26 30c-6-14-16-18-26-18S20 22 14 36z"
+          fill="#3a2a1d"
+        />
+        <path
+          d="M12 48c4 32 18 40 28 40s24-8 28-40c-6 14-14 20-28 20S18 62 12 48z"
+          fill="currentColor"
+        />
+        <rect x="18" y="38" width="44" height="10" rx="5" fill="#120e0b" />
+      </symbol>
+    </svg>
+
+    <header id="hd">
+      <a href="#inicio" class="lg"
+        ><svg><use href="#logo" /></svg>Freitas Barbearia</a
+      >
+      <button class="bg" id="bg" aria-label="Abrir menu" aria-expanded="false">
+        <span></span>
+      </button>
+      <nav id="nav">
+        <a href="#inicio">Início</a><a href="#sobre">Sobre</a
+        ><a href="#servicos">Serviços</a><a href="#estilos">Estilos</a
+        ><a href="#contato">Contato</a>
+      </nav>
+    </header>
+
+    <section class="hero ph" id="inicio" data-img="hero">
+      <div class="mid">
+        <svg style="color: var(--gd)"><use href="#logo" /></svg>
+        <h1 class="rv">Freitas Barbearia</h1>
+        <p class="rv">
+          Na <b>Freitas Barbearia</b>, tradição e atitude nunca saem de moda.
+        </p>
+        <a class="btn rv" data-wa href="#">Agendar horário</a>
+      </div>
+      <div class="info" id="contato">
+        <div><small>Endereço</small><strong data-c="endereco"></strong></div>
+        <div>
+          <small>Entre em contato</small
+          ><a class="tel" data-c="telefone" data-wa href="#"></a>
+        </div>
+        <div>
+          <small>Horário de atendimento</small
+          ><strong data-c="horario"></strong>
+        </div>
+      </div>
+    </section>
+
+    <section class="about" id="sobre">
+      <div class="mos rv">
+        <div class="ph m1" data-img="m1"></div>
+        <div class="ph m2" data-img="m2"></div>
+        <div class="ph m3" data-img="m3"></div>
+        <div class="ph m4" data-img="m4" data-label="Foto: barbeiro"></div>
+        <div class="ph m5" data-img="m5"></div>
+        <svg style="color: var(--gd)"><use href="#logo" /></svg>
+      </div>
+      <div class="rv">
+        <h2>O caminho para sua <span>melhor versão.</span></h2>
+        <div class="hrs">
+          <div><b>SEG – SEX</b>8:00 – 19:00</div>
+          <div><b>SÁB</b>8:30 – 16:00</div>
+          <div><b>DOM</b>Fechado</div>
+        </div>
+        <p>
+          Na <strong>Freitas Barbearia</strong>, acreditamos que a forma como
+          você se vê transforma os resultados que alcança. Mais do que uma
+          barbearia, somos um espaço de autocuidado, merecimento e empoderamento
+          — onde cada detalhe foi pensado para valorizar o seu visual.
+        </p>
+        <p>
+          Aqui, o homem encontra muito mais do que corte e barba. Oferecemos uma
+          experiência completa em um ambiente premium e acolhedor, com serviços
+          que vão do corte tradicional a experiências exclusivas como o Dia do
+          Noivo, o Atendimento VIP e a consultoria de visagismo.
+        </p>
+        <p>
+          Cada atendimento é conduzido com atenção genuína, porque entendemos
+          que cuidar da imagem é também cuidar da autoconfiança.
+        </p>
+        <p>
+          <strong
+            >Freitas Barbearia — mais que uma barbearia, uma experiência de
+            estilo e transformação.</strong
+          >
+        </p>
+        <a class="btn" data-wa href="#">Agendar horário</a>
+      </div>
+    </section>
+
+    <section class="srv ph" id="servicos" data-img="srv">
+      <h2 class="rv">Lista de <span>Serviços</span></h2>
+      <p class="sub rv">
+        Do corte clássico aos cuidados completos: cada serviço com técnica,
+        precisão e atenção aos detalhes.
+      </p>
+      <div class="cards">
+        <div class="card rv">
+          <h1 style="color: #9a7b5c;">Cabelo</h1>
+          <ul>
+            <li>Corte premium</li>
+            <li>Acabamento / pezinho</li>
+            <li>Corte com abordagem visagista</li>
+            <li>Coloração de cabelo</li>
+            <li>Alisamento de cabelo</li>
+            <li>Apliques de cabelo</li>
+          </ul>
+        </div>
+        <div class="card rv">
+          <h1 style="color: #9a7b5c;">Barba</h1>
+          <ul>
+            <li>Design de barba</li>
+            <li>Barboterapia</li>
+            <li>Manutenção de barba visagista</li>
+            <li>Aparar barba</li>
+            <li>Barba com navalha</li>
+          </ul>
+        </div>
+        <div class="card rv">
+          <h1 style="color: #9a7b5c;">Cabelo & Barba</h1>
+          <ul>
+            <li>Corte e barba com abordagem visagista</li>
+            <li>Barbear com toalha quente</li>
+          </ul>
+        </div>
+      </div>
+      <a class="btn" data-wa href="#">Agendar horário</a>
+    </section>
+
+    <section class="gal" id="estilos">
+      <h2 class="rv">Inspirações de <span>Estilo</span></h2>
+      <div class="strip">
+        <div class="ph" data-img="g1" data-label="Foto 1"></div>
+        <div class="ph" data-img="g2" data-label="Foto 2"></div>
+        <div class="ph" data-img="g3" data-label="Foto 3"></div>
+        <div class="ph" data-img="g4" data-label="Foto 4"></div>
+        <div class="ph" data-img="g5" data-label="Foto 5"></div>
+      </div>
+    </section>
+
+    <footer>
+      <svg class="l" style="color: var(--gd)"><use href="#logo" /></svg>
+      <h3>Freitas Barbearia</h3>
+      <p>
+        Da barba ao cabelo, cada transformação é feita para destacar o que há de
+        único em você, com sofisticação e autenticidade.
+      </p>
+      <div class="soc">
+        <a data-s="whatsapp" aria-label="WhatsApp" href="#"
+          ><svg
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.6"
+          >
+            <path d="M3 21l1.6-4.9A9 9 0 1 1 8 19.6z" />
+            <path
+              d="M9 8c0 4 3 7 7 7l1-2-2.5-1-1 .8c-1-.4-2-1.400-2.400-2.400l.8-1L11 7z"
+            /></svg
+        ></a>
+        <a data-s="instagram" aria-label="Instagram" href="#"
+          ><svg
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.6"
+          >
+            <rect x="3" y="3" width="18" height="18" rx="5" />
+            <circle cx="12" cy="12" r="4" />
+            <circle cx="17.500" cy="6.500" r=".8" fill="currentColor" /></svg
+            /></svg
+        ></a>
+      </div>
+    </footer>
+
+    <script>
+      /* ====== DADOS EDITÁVEIS (substitua os placeholders) ====== */
+      const CONFIG = {
+        whatsapp: "5567996930077", // DDI+DDD+número, só dígitos
+        mensagem: "Olá! Gostaria de agendar um horário na Freitas Barbearia.",
+        telefone: "(67) 99693-0077",
+        endereco:
+          "Rua do Franco — Bairro Vila Carlota<br>Campo Grande — MS, 79051-430",
+        horario: "Segunda a sexta: 8:00 às 19:00<br>Sábado: 8:30 às 16:00",
+        instagram: "https://instagram.com/freitasbarbeariacg26",
+        /* URLs/caminhos das fotos (deixe "" para manter o bloco de cor) */
+        imagens: {
+          hero: "219c76df-c5f5-4052-9388-d1a1f80423a6.jpg",
+          srv: "captura-de-tela-2026-12-04-as-17.57.37.png",
+          m1: "6aa9042a-a8d3-4c79-ada0-dc21d8a2f104.jpg",
+          m2: "3b54f114-341e-4ef3-8ede-d7081459bf9d.jpg",
+          m3: "8d1f78e0-349c-4a81-ab18-29dbd77fcded.jpg",
+          m4: "e3ccb786-ed6e-4db8-a112-9e46da9d2dfd.jpg",
+          m5: "219c76df-c5f5-4052-9388-d1a1f80423a6.jpg",
+          g1: "Captura de Tela 2026-12-04 às 18.11.02.png",
+          g2: "Captura de Tela 2026-12-04 às 18.11.55.png",
+          g3: "Captura de Tela 2026-12-04 às 18.11.17.png",
+          g4: "Captura de Tela 2026-12-04 às 18.13.41.png",
+          g5: "Captura de Tela 2026-12-04 às 18.14.31.png",
+        },
+      };
+      /* ========================================================= */
+      const wa =
+        "https://wa.me/" +
+        CONFIG.whatsapp +
+        "?text=" +
+        encodeURIComponent(CONFIG.mensagem);
+      document.querySelectorAll("[data-wa]").forEach((a) => {
+        a.href = wa;
+        a.target = "_blank";
+        a.rel = "noopener";
+      });
+      document
+        .querySelectorAll("[data-c]")
+        .forEach((e) => (e.innerHTML = CONFIG[e.dataset.c]));
+      document.querySelectorAll("[data-s]").forEach((a) => {
+        a.href = a.dataset.s === "whatsapp" ? wa : CONFIG[a.dataset.s];
+        a.target = "_blank";
+        a.rel = "noopener";
+      });
+      document.querySelectorAll("[data-img]").forEach((e) => {
+        const u = CONFIG.imagens[e.dataset.img];
+        if (u) {
+          e.classList.add("has");
+          e.style.backgroundImage =
+            (e.matches(".hero,.srv")
+              ? "linear-gradient(#120e0bcc,#120e0bee),"
+              : "") +
+            "url('" +
+            u +
+            "')";
+        }
+      });
+      const hd = document.getElementById("hd"),
+        nav = document.getElementById("nav"),
+        bg = document.getElementById("bg");
+      addEventListener(
+        "scroll",
+        () => hd.classList.toggle("sc", scrollY > 40),
+        { passive: true },
+      );
+      bg.onclick = () => {
+        const o = nav.classList.toggle("open");
+        bg.setAttribute("aria-expanded", o);
+      };
+      nav.querySelectorAll("a").forEach(
+        (a) =>
+          (a.onclick = () => {
+            nav.classList.remove("open");
+            bg.setAttribute("aria-expanded", false);
+          }),
+      );
+      const io = new IntersectionObserver(
+        (es) =>
+          es.forEach((e) => {
+            if (e.isIntersecting) {
+              e.target.classList.add("on");
+              io.unobserve(e.target);
+            }
+          }),
+        { threshold: 0.15 },
+      );
+      document.querySelectorAll(".rv").forEach((e) => io.observe(e));
+    </script>
+  </body>
+</html>
